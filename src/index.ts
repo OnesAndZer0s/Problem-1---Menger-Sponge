@@ -1,14 +1,8 @@
 import * as THREE from 'three';
 
-function helloWorld () {
-  const element = document.getElementById( "hello-world" );
+import './style.css';
 
-  if ( element ) {
-    element.textContent = "Hello, World!";
-  }
-}
 
-helloWorld();
 
 
 const scene = new THREE.Scene();
@@ -16,7 +10,7 @@ const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.inner
 
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize( window.innerWidth, window.innerHeight );
-document.getElementById( "app" )?.appendChild( renderer.domElement );
+document.body.appendChild( renderer.domElement );
 
 const geometry = new THREE.BoxGeometry();
 const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );

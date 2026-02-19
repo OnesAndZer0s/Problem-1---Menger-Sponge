@@ -5,7 +5,7 @@
     "outDir": "dist",
     "rootDir": ".",
     "sourceMap": true,
-    "module": "commonjs",
+    "module": "esnext",
     "target": "esnext",
     "noImplicitAny": true,
     "noImplicitReturns": true,
