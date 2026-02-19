@@ -21,3 +21,6 @@ Fuck. I have to use webpack. Fox Stevenson - Sunk Cost Fallacy.
 
 2/19/2026 - 10:59.
 Well, that was less painful that I expected. I have a green spinning cube, the program hot reloads when I change something, and it is overall chill. I do need to add ImGUI because I am insane like that, and I want to make it so I can "walk" the Menger Sponge. I also need to add the CSS bc i forgot. But, commiting.
+
+2/19/2026 - 11:19.
+yeah, added css. Feel like a cool guy.

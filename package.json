@@ -11,6 +11,7 @@
     "type": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/dat.gui": "^0.7.13",
     "@types/node": "^25.3.0",
     "@types/three": "^0.183.0",
     "css-loader": "^7.1.4",
@@ -25,6 +26,7 @@
     "webpack-dev-server": "^5.2.3"
   },
   "dependencies": {
+    "dat.gui": "^0.7.9",
     "three": "^0.183.0"
   }
 }

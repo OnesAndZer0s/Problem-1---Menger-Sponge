@@ -5,15 +5,17 @@
     "outDir": "dist",
     "rootDir": ".",
     "sourceMap": true,
-    "module": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "target": "esnext",
     "noImplicitAny": true,
     "noImplicitReturns": true,
     "esModuleInterop": true,
     "strict": false,
-    "lib": ["DOM", "es2016"]
-    // "paths": {
-    //   "three": ["./node_modules/three/src/Three"]
-    // }
+    "lib": ["DOM", "es2016"],
+    "paths": {
+      // "three": ["./node_modules/three/src/Three"]
+    },
+    "types": ["three"]
   }
 }
