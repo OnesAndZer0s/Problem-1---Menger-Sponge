@@ -1,0 +1,27 @@
+{
+  "name": "menger-sponge",
+  "version": "1.0.0",
+  "description": "A Menger Sponge web-app",
+  "license": "ISC",
+  "author": "OnesAndZer0s",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "webpack --config ./webpack.prod.js",
+    "dev": "webpack serve --config ./webpack.dev.js",
+    "type": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "@types/three": "^0.183.0",
+    "html-webpack-plugin": "^5.6.6",
+    "ts-loader": "^9.5.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "webpack": "^5.105.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.3"
+  },
+  "dependencies": {
+    "three": "^0.183.0"
+  }
+}
