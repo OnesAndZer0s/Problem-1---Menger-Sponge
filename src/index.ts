@@ -5,12 +5,15 @@ import { Octree } from './Octree';
 
 import './style.css';
 import { CustomControls } from './CustomControls';
+import { MengerSponge } from './MengerSponge';
+import { Object3D } from 'three';
 
 
 
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.001, 1000 );
+scene.fog = new THREE.Fog( 0xcccccc, 10, 50 );
 
 // set background to gray
 scene.background = new THREE.Color( 0x808080 );
@@ -23,6 +26,7 @@ scene.add( directionalLight );
 
 
 
+
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize( window.innerWidth, window.innerHeight );
 document.body.appendChild( renderer.domElement );
@@ -32,27 +36,25 @@ const material = new THREE.MeshStandardMaterial( { color: 0x0088ff } );
 const controls = new CustomControls( camera, renderer.domElement );
 controls.lookSpeed = 0.1;
 
-camera.position.z = 15;
+camera.position.z = 100;
 
 
 
 
-const s = 20;
+const s = 100;
 
-// generate geometry for a cube of size s
-let geoArr: THREE.BoxGeometry[] = [];
-for ( var i = 1; i < 8; i++ ) {
-  geoArr.push( new THREE.BoxGeometry( s / ( 3 ** i ), s / ( 3 ** i ), s / ( 3 ** i ) ) );
-
-}
-
-console.log( geoArr );
 // create octree
 const size = new THREE.Vector3( s / 2, s / 2, s / 2 );
 const box = new THREE.Box3( size.clone().negate(), size.clone() );
 const octree = new Octree<THREE.Mesh>( box );
 
+var o = new Object3D();
+o.scale.set( s, s, s );
 
+const mengerSponge = new MengerSponge( o );
+scene.add( mengerSponge.mesh );
+
+console.log( mengerSponge );
 
 function generateMengerSponge ( level: number, size: number, center: THREE.Vector3 ): THREE.Mesh[] {
   if ( level === 0 ) {
@@ -81,13 +83,13 @@ function generateMengerSponge ( level: number, size: number, center: THREE.Vecto
 
 
 // generate level 1 menger sponge
-var level1 = generateMengerSponge( 1, s, new THREE.Vector3( 0, 0, 0 ) );
+// var level1 = generateMengerSponge( 1, s, new THREE.Vector3( 0, 0, 0 ) );
 
-// add level 1 cubes to octree
-for ( const cube of level1 ) {
-  octree.add( cube );
-  scene.add( cube );
-}
+// // add level 1 cubes to octree
+// for ( const cube of level1 ) {
+//   octree.add( cube );
+//   scene.add( cube );
+// }
 
 octree.addDebugHelpers( scene );
 
@@ -132,33 +134,9 @@ window.addEventListener( 'pointermove', ( e ) => {
 
 window.addEventListener( 'click', ( e ) => {
   controls.lock()
-
-  // controls.lock();
-
-  if ( intersects.length === 0 ) return
-  var item = intersects[ 0 ].object as THREE.Mesh;
-  var p = item.position.clone();
-  // intersects.forEach( ( hit ) => {
-  // var item = hit.object as THREE.Mesh
-  // remove from intersects so we don't have to worry about it anymore
-
-
-  var s = generateMengerSponge( 1, ( item.geometry as THREE.BoxGeometry ).parameters.width, p );
-
-  s.forEach( ( cube ) => {
-    octree.add( cube );
-    scene.add( cube );
-  } );
-
-  intersects = intersects.filter( ( hit ) => hit.object.uuid !== item.uuid )
-  octree.remove( item )
-  scene.remove( item )
 } )
 
 window.onresize = () => {
-  // camera.aspect = window.innerWidth / window.innerHeight;
-  // camera.updateProjectionMatrix();
-  // renderer.setSize( window.innerWidth, window.innerHeight );
 
   width = window.innerWidth
   height = window.innerHeight
@@ -174,11 +152,19 @@ window.onresize = () => {
 window.onresize( null );
 console.log( octree );
 
+// get biggest depth of menger
+
 function animate () {
   requestAnimationFrame( animate );
-  // controls.update( .01 );
+  mengerSponge.updateLOD( camera );
+  controls.movementSpeed = Math.min( .01 + .1 * ( Math.abs( box.distanceToPoint( camera.position ) ) ), 20 );
+  if ( scene.fog instanceof THREE.Fog ) {
+    scene.fog.near = 1;
+    scene.fog.far = 50 + Math.max( 20 * Math.log( Math.abs( 1 + 10 * box.distanceToPoint( camera.position ) ) ), 20 );
+  }
   controls.update( 0.1 );
   renderer.render( scene, camera );
 }
 
 animate();
+

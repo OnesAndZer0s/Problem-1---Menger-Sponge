@@ -28,3 +28,6 @@ yeah, added css. Feel like a cool guy.
 
 2/19/2026 - 12:55.
 I am probably going to grab lunch. However, the octree is ( sortof ) implemented. Well, addition is implemented, not removal.
+
+2/20/2026 - 8:27AM.
+Back at it. Implementing custom controls atm. Thinking about adding a Menger Sponge data structure
