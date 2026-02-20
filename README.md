@@ -24,3 +24,7 @@ Well, that was less painful that I expected. I have a green spinning cube, the p
 
 2/19/2026 - 11:19.
 yeah, added css. Feel like a cool guy.
+
+
+2/19/2026 - 12:55.
+I am probably going to grab lunch. However, the octree is ( sortof ) implemented. Well, addition is implemented, not removal.

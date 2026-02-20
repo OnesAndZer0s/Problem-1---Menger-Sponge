@@ -1,5 +1,5 @@
 
-import { Box3, Box3Helper, Scene, Vector3 } from "three";
+import { Box3, Box3Helper, Color, Scene, Vector3 } from "three";
 
 type posHaver = { position: Vector3 };
 
@@ -21,11 +21,46 @@ export class Octree<T extends posHaver> {
   }
 
   remove ( item: T ) {
+    this.items.delete( item );
+    this._removeRecursive( this.root, item );
 
   }
 
+  private _removeRecursive ( node: OctreeNode<T>, item: T ) {
+    const index = node.children.findIndex( child => child === item );
+    if ( index !== -1 ) {
+      node.children.splice( index, 1 );
+      return true;
+    }
+    for ( const child of node.children ) {
+      if ( child instanceof OctreeNode ) {
+        if ( this._removeRecursive( child, item ) ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   query ( boundingBox: Box3 ): T[] {
-    return [];
+    return this._queryRecursive( this.root, boundingBox );
+  }
+
+  private _queryRecursive ( node: OctreeNode<T>, boundingBox: Box3 ): T[] {
+    const results: T[] = [];
+    if ( node.boundingBox.intersectsBox( boundingBox ) ) {
+      for ( const child of node.children ) {
+        if ( child instanceof OctreeNode ) {
+          results.push( ...this._queryRecursive( child, boundingBox ) );
+        }
+        else {
+          if ( boundingBox.containsPoint( child.position ) ) {
+            results.push( child );
+          }
+        }
+      }
+    }
+    return results;
   }
 
 
@@ -35,9 +70,8 @@ export class Octree<T extends posHaver> {
 
   private _addDebugHelpersRecursive ( node: OctreeNode<T>, scene: Scene ) {
     if ( !node._debugWireframe ) {
-      // calculate the color based on the depth of the node in the tree
 
-      let helper = new Box3Helper( node.boundingBox, 0xffff00 );
+      let helper = new Box3Helper( node.boundingBox, 0x000000 );
       node._debugWireframe = helper;
 
       scene.add( node._debugWireframe );
@@ -101,16 +135,6 @@ class OctreeNode<T extends posHaver> {
       }
 
     }
-
-    // for ( const child of this.children ) {
-    //   if ( child instanceof OctreeNode ) {
-    //     if ( child.boundingBox.containsPoint( item.position ) ) {
-    //       child.add( item );
-    //       return;
-    //     }
-    //   }
-    // }
-
   }
 
   _split () {
